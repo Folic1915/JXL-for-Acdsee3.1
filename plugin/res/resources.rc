@@ -1,0 +1,63 @@
+// -- resources.rc - Windows resource definitions for ID_JXL.apl ----------
+//
+// Version: 1.0.0
+//
+
+#define VER_MAJOR 1
+#define VER_MINOR 0
+#define VER_PATCH 0
+#define VER_STR   "1.0.0"
+
+#include "res/resource.h"
+#include <windows.h>
+
+// -- Icon -----------------------------------------------------------------
+IDI_ICON_JXL ICON "jxl.ico"
+
+// -- Version string (used in About dialog) --------------------------------
+STRINGTABLE
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+{
+    IDS_VERSION, "Version 1.0.0"
+}
+
+// -- About dialog ---------------------------------------------------------
+IDD_ABOUT DIALOG 0, 0, 127, 113
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About ID_JXL"
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+FONT 9, "MS Sans Serif"
+{
+    CONTROL "OK", 1, "BUTTON", BS_DEFPUSHBUTTON | WS_CHILD | WS_VISIBLE | WS_TABSTOP, 38, 93, 50, 14
+    CONTROL "JPEG XL Image Codec", -1, "BUTTON", BS_GROUPBOX | WS_CHILD | WS_VISIBLE, 9, 8, 110, 78
+    CONTROL "Version 1.0.0", IDC_VERSION, "STATIC", SS_CENTER | WS_CHILD | WS_VISIBLE | WS_GROUP, 21, 30, 88, 8
+    CONTROL IDI_ICON_JXL, -1, "STATIC", SS_ICON | WS_CHILD | WS_VISIBLE, 55, 55, 20, 20
+}
+
+// -- Version info block ---------------------------------------------------
+1 VERSIONINFO
+FILEVERSION    VER_MAJOR, VER_MINOR, VER_PATCH, 0
+PRODUCTVERSION VER_MAJOR, VER_MINOR, VER_PATCH, 0
+FILEOS    0x40004
+FILETYPE  0x2
+{
+    BLOCK "StringFileInfo"
+    {
+        BLOCK "040904b0"
+        {
+            VALUE "CompanyName",      "JPEG XL Project"
+            VALUE "FileDescription",  "ID_JXL"
+            VALUE "FileVersion",      VER_STR
+            VALUE "InternalName",     "ID_JXL"
+            VALUE "LegalCopyright",   "BSD-3-Clause"
+            VALUE "OriginalFilename", "ID_JXL.apl"
+            VALUE "ProductName",      "ID_JXL"
+            VALUE "ProductVersion",   VER_STR
+        }
+    }
+
+    BLOCK "VarFileInfo"
+    {
+        VALUE "Translation", 0x0409, 0x04B0
+    }
+}

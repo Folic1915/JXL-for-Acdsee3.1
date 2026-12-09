@@ -1,0 +1,17 @@
+; -- ID_JXL.def - DLL exports for ACDSee JXL plug-in -----------------------
+;
+; ACDSee resolves these functions via GetProcAddress at plug-in load time.
+; They must match the extern "C" declarations in ID_JXL.cpp.
+;
+
+LIBRARY "ID_JXL.apl"
+
+EXPORTS
+    IDP_Init
+    IDP_GetPlugInInfo
+    IDP_ShowPlugInDialog
+    IDP_OpenImage
+    IDP_CloseImage
+    IDP_GetImageInfo
+    IDP_GetPageInfo
+    IDP_PageDecode
